@@ -15,6 +15,7 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run --passWithNoTests",
     "test:watch": "vitest",
+    "generate:countries": "node scripts/generate-countries.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
@@ -29,6 +30,8 @@
     "@vitejs/plugin-vue": "^6.1.0",
     "@vue/eslint-config-typescript": "^14.9.0",
     "@vue/tsconfig": "^0.9.1",
+    "cldr-core": "^49.0.0",
+    "cldr-localenames-full": "^49.0.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-vue": "^10.13.0",
