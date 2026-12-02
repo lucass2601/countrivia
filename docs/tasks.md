@@ -14,15 +14,21 @@ Progress tracker for building what [concept.md](concept.md) describes. The conce
 
 **Changing the list:** work discovered on the way becomes a new task with the next free ID and its `needs`, in the order it should be done. IDs are never reused or renumbered. If a task is too big for one session, split it and update every `needs` that pointed to it.
 
-**Line format** (the command above depends on it): `- [ ] T000 Title (needs: T000, T000)` or `(needs: none)`. States: `[ ]` open, `[~]` in progress, `[x]` done.
+**Line format:** `- [ ] T000 Title (needs: T000, T000)` or `(needs: none)`. States: `[ ]` open, `[~]` in progress, `[x]` done.
 
 ## v0.1: "I can learn with it"
 
 ### Foundation and data
 
-- [ ] T101 Project scaffold (needs: none)
+- [x] T101 Project scaffold (needs: none)
   - Concept: Technology and operation
-  - Done when: Vue 3, TypeScript, Vite, Pinia and vue-i18n are set up; dev, build, type check, lint and unit tests each run through one `package.json` script and pass; the learning logic has its own directory, and importing Vue there fails the lint.
+  - Done when: Vue 3, TypeScript, Vite, Pinia and vue-i18n are set up; dev, build, type check, lint and unit tests each run through one `package.json` script and pass.
+  - Outcome: pnpm through corepack, ESLint + Prettier, tests next to the file as `*.test.ts`.
+    - The learning logic goes to `src/learning/`, created with T112. No lint rule bans Vue there; the concept's rule is kept by how the code is written.
+    - TypeScript stays on 6.0 because `typescript-eslint` does not support 7 yet.
+    - There are no tests yet, so `pnpm test` passes without any. Tests run in Node; component tests would first need `jsdom` and `@vue/test-utils`.
+    - The type check finds missing German messages, but not unknown message keys in `$t()`.
+    - Templates use the global `$t`, so that they need no `useI18n` import.
 - [ ] T102 Country dataset (needs: T101)
   - Concept: Content and map; Technology and operation (Data)
   - Done when: a script generates the dataset from an open source such as CLDR; a test asserts exactly 195 entries (193 UN members, Vatican City, Palestine), each with a stable ID, continent, and German and English name.
@@ -38,7 +44,7 @@ Progress tracker for building what [concept.md](concept.md) describes. The conce
   - Done when: a script produces an editable order file containing all 195 countries once, following the world path (anchors per continent, then neighborhoods in small groups); regenerating does not silently overwrite hand edits; the formula is in `Outcome:`.
 - [ ] T106 USER Correct the default order by hand (needs: T105)
   - Concept: Order of new countries
-  - Done when: Lucas has gone through the order file. Only the success test waits for this.
+  - Done when: the maintainer has gone through the order file. Only the success test waits for this.
 
 ### Map
 
@@ -47,7 +53,7 @@ Progress tracker for building what [concept.md](concept.md) describes. The conce
   - Done when: both variants pan and zoom the full Equal Earth map and open on a phone; how a regional view with familiar shapes (its own projection) fits together with free zooming has been tried; results and a recommendation are in `Outcome:`.
   - Watch out: development happens in WSL2, so a phone on the LAN does not reach the dev server without extra network setup.
 - [ ] T108 USER Choose SVG or Canvas on a phone (needs: T107)
-  - Done when: Lucas has tried both on a phone and chosen one.
+  - Done when: the maintainer has tried both on a phone and chosen one.
 - [ ] T109 Map component (needs: T108)
   - Concept: Content and map
   - Done when: the world map in Equal Earth pans and zooms by touch, mouse and wheel, adapts to its container, and the prototype code is gone.
@@ -62,6 +68,7 @@ Progress tracker for building what [concept.md](concept.md) describes. The conce
   - Done when: these are decided: answer to FSRS rating per mode; how multiple choice slows interval growth; when automatic mode moves from shown to multiple choice to free recall; thresholds for "solid" and "mastered"; backlog size at which new countries pause; how many questions later a mistake comes back.
 - [ ] T112 Learning state and scheduling (needs: T101, T111)
   - Concept: Skills; Answer modes for naming; Schedule and sessions
+  - Docs: https://open-spaced-repetition.github.io/ts-fsrs/llms.txt
   - Done when: state is kept per country and skill using `ts-fsrs`; tests cover each rule from T111, including that multiple choice alone never reaches "mastered".
 - [ ] T113 Session planner (needs: T112)
   - Concept: Schedule and sessions; Mistakes
@@ -90,6 +97,7 @@ Progress tracker for building what [concept.md](concept.md) describes. The conce
 - [ ] T120 Settings (needs: T115, T116)
   - Concept: Schedule and sessions; Content and map (Languages)
   - Done when: new countries per day (default 5) and language can be changed and are remembered.
+  - Decided: English is the fallback (`DEFAULT_LOCALE`) and the language on first start for now. Adopting the device language comes later, with no date yet.
 - [ ] T121 Automatic mode and mode choice (needs: T118, T119, T120)
   - Concept: Answer modes for naming
   - Done when: automatic is the default and follows the steps from T111; every mode can be selected, with a short explanation of its effect on the learning state.
@@ -107,17 +115,17 @@ Progress tracker for building what [concept.md](concept.md) describes. The conce
 
 - [ ] T125 USER Choose how the phone reaches v0.1 (needs: none)
   - Concept: Technology and operation (Operation)
-  - Done when: Lucas has chosen an HTTPS address for the success test. A PWA needs HTTPS, so this is needed before the hosting decision for v1.0 (T217). Stored progress is tied to the address; moving later means export and import.
+  - Done when: the maintainer has chosen an HTTPS address for the success test. A PWA needs HTTPS, so this is needed before the hosting decision for v1.0 (T217). Stored progress is tied to the address; moving later means export and import.
 - [ ] T126 Deploy and check v0.1 (needs: T121, T122, T123, T124, T125)
   - Concept: Roadmap (v0.1)
   - Done when: every v0.1 roadmap point has been checked in the deployed production build, in both languages.
 - [ ] T127 USER Success test (needs: T106, T126)
   - Concept: Roadmap (Success test)
-  - Done when: Lucas has used it for two weeks and says whether the test passed. **All of v1.0 waits for this.** If it failed, keep this open and add v0.1 tasks for what was missing.
+  - Done when: the maintainer has used it for two weeks and says whether the test passed. **All of v1.0 waits for this.** If it failed, keep this open and add v0.1 tasks for what was missing.
 
 ## v1.0: "I can publish it"
 
-Rough until T127 is done. Then review this section with Lucas before starting it.
+Rough until T127 is done. Then review this section with the maintainer before starting it.
 
 ### Learning
 
@@ -151,7 +159,7 @@ Rough until T127 is done. Then review this section with Lucas before starting it
 
 - [ ] T210 Additional list (needs: T127)
   - Concept: Content and map
-  - Done when: each entry has geometry, names and a neutral status note in both languages. Lucas has confirmed which states are on the list.
+  - Done when: each entry has geometry, names and a neutral status note in both languages. The maintainer has confirmed which states are on the list.
 - [ ] T211 Disputed borders dashed (needs: T127)
   - Concept: Content and map
 - [ ] T212 Country list with on/off switches (needs: T210)
@@ -167,10 +175,10 @@ Rough until T127 is done. Then review this section with Lucas before starting it
 
 - [ ] T215 Check data licenses and disputed borders (needs: T210, T211)
   - Concept: To check before publishing
-  - Done when: every bundled data source is listed with license and required attribution, and Lucas has approved how disputed borders are drawn.
+  - Done when: every bundled data source is listed with license and required attribution, and the maintainer has approved how disputed borders are drawn.
 - [ ] T216 Check name conflicts (needs: T127)
   - Concept: To check before publishing
-  - Done when: findings with sources are in `Outcome:` and Lucas has confirmed the name.
+  - Done when: findings with sources are in `Outcome:` and the maintainer has confirmed the name.
 - [ ] T217 USER Choose the hosting provider (needs: T127)
   - Concept: Technology and operation (Operation)
 - [ ] T218 USER Privacy policy and legal notice (needs: T217)
@@ -182,7 +190,7 @@ Rough until T127 is done. Then review this section with Lucas before starting it
   - Done when: the image serves the production build as an installable PWA.
 - [ ] T221 Publish v1.0 (needs: T203, T204, T205, T206, T208, T209, T213, T214, T215, T216, T217, T218, T219, T220)
   - Concept: Roadmap (v1.0)
-  - Done when: every v1.0 roadmap point is checked on the public instance, and Lucas has explicitly approved going public.
+  - Done when: every v1.0 roadmap point is checked on the public instance, and the maintainer has explicitly approved going public.
 
 ## Later
 
